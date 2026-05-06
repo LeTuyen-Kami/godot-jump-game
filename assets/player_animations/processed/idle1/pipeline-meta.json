@@ -1,0 +1,175 @@
+{
+  "target": "player",
+  "mode": "idle",
+  "prompt": "Idle 2x2 Vietnamese sack race boy from reference, light bob up/down and blink, solid magenta background",
+  "role": "",
+  "input": "generated-assets/sack-race-idle/raw-sheet.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 180,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 384,
+  "fit_scale": 0.9,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "bottom",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 24,
+  "min_component_area": 1,
+  "edge_touch_margin": 3,
+  "frame_labels": [
+    "idle-1",
+    "idle-2",
+    "idle-3",
+    "idle-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 93402,
+      "selected_component_bbox": [
+        188,
+        43,
+        462,
+        603
+      ],
+      "crop_bbox": [
+        164,
+        19,
+        486,
+        619
+      ],
+      "edge_touch": false,
+      "output_size": [
+        182,
+        339
+      ],
+      "paste_position": [
+        101,
+        26
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 93741,
+      "selected_component_bbox": [
+        141,
+        32,
+        406,
+        602
+      ],
+      "crop_bbox": [
+        117,
+        8,
+        430,
+        619
+      ],
+      "edge_touch": false,
+      "output_size": [
+        177,
+        345
+      ],
+      "paste_position": [
+        103,
+        20
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 93001,
+      "selected_component_bbox": [
+        187,
+        40,
+        459,
+        600
+      ],
+      "crop_bbox": [
+        163,
+        16,
+        483,
+        619
+      ],
+      "edge_touch": false,
+      "output_size": [
+        181,
+        341
+      ],
+      "paste_position": [
+        101,
+        24
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 92665,
+      "selected_component_bbox": [
+        139,
+        39,
+        411,
+        600
+      ],
+      "crop_bbox": [
+        115,
+        15,
+        435,
+        619
+      ],
+      "edge_touch": false,
+      "output_size": [
+        181,
+        341
+      ],
+      "paste_position": [
+        101,
+        24
+      ]
+    }
+  ],
+  "edge_touch_frames": []
+}

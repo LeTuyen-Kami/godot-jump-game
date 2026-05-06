@@ -1,0 +1,249 @@
+{
+  "target": "player",
+  "mode": "hurt",
+  "prompt": "Falling 2x3 Vietnamese sack race boy: frame 1 upright from reference image 1, frame 6 falling from reference image 2, intermediate losing balance frames, solid magenta background, 128x128 cells",
+  "role": "",
+  "input": "generated-assets/sack-race-falling/raw-sheet.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 140,
+  "rows": 2,
+  "cols": 3,
+  "cell_size": 128,
+  "fit_scale": 0.86,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "center",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 10,
+  "min_component_area": 1,
+  "edge_touch_margin": 3,
+  "frame_labels": [
+    "falling-1",
+    "falling-2",
+    "falling-3",
+    "falling-4",
+    "falling-5",
+    "falling-6"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 35309,
+      "selected_component_bbox": [
+        214,
+        100,
+        377,
+        442
+      ],
+      "crop_bbox": [
+        204,
+        90,
+        387,
+        452
+      ],
+      "edge_touch": false,
+      "output_size": [
+        55,
+        110
+      ],
+      "paste_position": [
+        36,
+        9
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 35159,
+      "selected_component_bbox": [
+        116,
+        131,
+        357,
+        443
+      ],
+      "crop_bbox": [
+        106,
+        121,
+        367,
+        453
+      ],
+      "edge_touch": false,
+      "output_size": [
+        79,
+        100
+      ],
+      "paste_position": [
+        24,
+        14
+      ]
+    },
+    {
+      "grid": [
+        0,
+        2
+      ],
+      "source_box": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 40143,
+      "selected_component_bbox": [
+        35,
+        108,
+        324,
+        445
+      ],
+      "crop_bbox": [
+        25,
+        98,
+        334,
+        455
+      ],
+      "edge_touch": false,
+      "output_size": [
+        93,
+        108
+      ],
+      "paste_position": [
+        17,
+        10
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 40483,
+      "selected_component_bbox": [
+        129,
+        73,
+        454,
+        361
+      ],
+      "crop_bbox": [
+        119,
+        63,
+        464,
+        371
+      ],
+      "edge_touch": false,
+      "output_size": [
+        104,
+        93
+      ],
+      "paste_position": [
+        12,
+        17
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 40822,
+      "selected_component_bbox": [
+        74,
+        61,
+        376,
+        390
+      ],
+      "crop_bbox": [
+        64,
+        51,
+        386,
+        400
+      ],
+      "edge_touch": false,
+      "output_size": [
+        97,
+        106
+      ],
+      "paste_position": [
+        15,
+        11
+      ]
+    },
+    {
+      "grid": [
+        1,
+        2
+      ],
+      "source_box": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 38338,
+      "selected_component_bbox": [
+        51,
+        76,
+        330,
+        411
+      ],
+      "crop_bbox": [
+        41,
+        66,
+        340,
+        421
+      ],
+      "edge_touch": false,
+      "output_size": [
+        90,
+        107
+      ],
+      "paste_position": [
+        19,
+        10
+      ]
+    }
+  ],
+  "edge_touch_frames": []
+}

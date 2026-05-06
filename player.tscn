@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dwbcdtchpgqji"]
+
+[ext_resource type="Script" uid="uid://dpj17j0gobwat" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="AudioStream" uid="uid://cl8ni2jl4sc2m" path="res://platform/jump.mp3" id="2_f6riy"]
+[ext_resource type="AudioStream" uid="uid://dkssiqc0b7bug" path="res://platform/failing.mp3" id="3_m34cj"]
+[ext_resource type="AudioStream" uid="uid://dbs4a2a60wmi5" path="res://platform/coin-drop.mp3" id="4_o5h5c"]
+[ext_resource type="SpriteFrames" uid="uid://vafjdgcac7ki" path="res://assets/player_animations/resources/player_sprite_frames.tres" id="5_2r2pc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80nbo"]
+size = Vector2(64, 11.96875)
+
+[node name="player" type="CharacterBody2D" unique_id=1926897370]
+position = Vector2(50, 128)
+script = ExtResource("1_onrkg")
+next_platform_hint_delay = 6.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=965869838]
+position = Vector2(-58, -120.000015)
+sprite_frames = ExtResource("5_2r2pc")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1938389088]
+position = Vector2(-58, -74.015625)
+shape = SubResource("RectangleShape2D_80nbo")
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1396943925]
+stream = ExtResource("2_f6riy")
+volume_db = -2.0
+
+[node name="FallingSound" type="AudioStreamPlayer2D" parent="." unique_id=1162667219]
+stream = ExtResource("3_m34cj")
+volume_db = -1.0
+
+[node name="CoinSound" type="AudioStreamPlayer2D" parent="." unique_id=1387146474]
+stream = ExtResource("4_o5h5c")
+volume_db = -2.0

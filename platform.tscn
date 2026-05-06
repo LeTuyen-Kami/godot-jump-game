@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://h88a4y30qw88"]
+
+[ext_resource type="Script" uid="uid://bhqcq2x6yetvq" path="res://platform.gd" id="1_s8bxr"]
+[ext_resource type="Texture2D" uid="uid://ssaight2rm18" path="res://platform/bronze2.png" id="2_s8bxr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry5bi"]
+size = Vector2(146.38145, 27.378857)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ph1ng"]
+size = Vector2(58, 4.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mi635"]
+size = Vector2(86, 67)
+
+[node name="platform" type="StaticBody2D" unique_id=1369854228]
+script = ExtResource("1_s8bxr")
+min_jump_vertical_distance = null
+enable_touch_feedback = null
+touch_scale_factor = null
+touch_feedback_duration = null
+touch_tint = null
+land_y_tolerance = null
+use_one_way_collision = null
+one_way_collision_margin = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1917103807]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_s8bxr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=935571621]
+position = Vector2(-1, 2.4340317)
+scale = Vector2(0.5, 0.47)
+shape = SubResource("RectangleShape2D_ry5bi")
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=589076007]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1784808474]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_ph1ng")
+
+[node name="hitslop" type="CollisionShape2D" parent="Area2D" unique_id=1683291847]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_mi635")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

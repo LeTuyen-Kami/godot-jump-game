@@ -1,0 +1,175 @@
+{
+  "target": "player",
+  "mode": "jump",
+  "prompt": "Landing 2x2 Vietnamese sack race boy from reference: falling down, contact, squash, rebound upright, both hands always gripping sack edge, solid magenta background, 128x128 cells",
+  "role": "",
+  "input": "generated-assets/sack-race-landing-both-hands/raw-sheet.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 130,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 128,
+  "fit_scale": 0.88,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "bottom",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 10,
+  "min_component_area": 1,
+  "edge_touch_margin": 3,
+  "frame_labels": [
+    "landing-1",
+    "landing-2",
+    "landing-3",
+    "landing-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 42110,
+      "selected_component_bbox": [
+        249,
+        156,
+        430,
+        507
+      ],
+      "crop_bbox": [
+        239,
+        146,
+        440,
+        517
+      ],
+      "edge_touch": false,
+      "output_size": [
+        60,
+        111
+      ],
+      "paste_position": [
+        34,
+        10
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 39655,
+      "selected_component_bbox": [
+        148,
+        210,
+        331,
+        532
+      ],
+      "crop_bbox": [
+        138,
+        200,
+        341,
+        542
+      ],
+      "edge_touch": false,
+      "output_size": [
+        61,
+        103
+      ],
+      "paste_position": [
+        33,
+        18
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 35999,
+      "selected_component_bbox": [
+        251,
+        174,
+        453,
+        432
+      ],
+      "crop_bbox": [
+        241,
+        164,
+        463,
+        442
+      ],
+      "edge_touch": false,
+      "output_size": [
+        66,
+        83
+      ],
+      "paste_position": [
+        31,
+        38
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 40311,
+      "selected_component_bbox": [
+        153,
+        95,
+        326,
+        449
+      ],
+      "crop_bbox": [
+        143,
+        85,
+        336,
+        459
+      ],
+      "edge_touch": false,
+      "output_size": [
+        58,
+        112
+      ],
+      "paste_position": [
+        35,
+        9
+      ]
+    }
+  ],
+  "edge_touch_frames": []
+}
