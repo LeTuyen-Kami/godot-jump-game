@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://h88a4y30qw88"]
 
 [ext_resource type="Script" uid="uid://bhqcq2x6yetvq" path="res://platform.gd" id="1_s8bxr"]
-[ext_resource type="Texture2D" uid="uid://ssaight2rm18" path="res://platform/bronze2.png" id="2_s8bxr"]
+[ext_resource type="Shader" uid="uid://hm2bx06klvo2" path="res://platform.gdshader" id="2_s8bxr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c1gtx"]
+shader = ExtResource("2_s8bxr")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ry5bi"]
 size = Vector2(146.38145, 27.378857)
@@ -14,18 +17,10 @@ size = Vector2(86, 67)
 
 [node name="platform" type="StaticBody2D" unique_id=1369854228]
 script = ExtResource("1_s8bxr")
-min_jump_vertical_distance = null
-enable_touch_feedback = null
-touch_scale_factor = null
-touch_feedback_duration = null
-touch_tint = null
-land_y_tolerance = null
-use_one_way_collision = null
-one_way_collision_margin = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1917103807]
+material = SubResource("ShaderMaterial_c1gtx")
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_s8bxr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=935571621]
 position = Vector2(-1, 2.4340317)

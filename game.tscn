@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://cl8ni2jl4sc2m" path="res://platform/jump.mp3" id="16_rvswv"]
 [ext_resource type="AudioStream" uid="uid://dkssiqc0b7bug" path="res://platform/failing.mp3" id="17_boyg6"]
 [ext_resource type="AudioStream" uid="uid://dbs4a2a60wmi5" path="res://platform/coin-drop.mp3" id="18_e36ub"]
+[ext_resource type="AudioStream" uid="uid://67hk8a0wkwwa" path="res://assets/music/kun-bg-music.mp3" id="19_boyg6"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7sc4i"]
 load_path = "res://.godot/imported/game-bg.jpg-d7092df2eac6203d229b908beee6fec2.ctex"
@@ -67,14 +68,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform2" parent="CanvasLayer/Node2D" unique_id=1899950856 instance=ExtResource("2_fc0e3")]
 z_index = 512
@@ -101,14 +94,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform3" parent="CanvasLayer/Node2D" unique_id=1000249151 instance=ExtResource("2_fc0e3")]
 z_index = 512
@@ -135,14 +120,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform5" parent="CanvasLayer/Node2D" unique_id=295068620 instance=ExtResource("2_fc0e3")]
 z_index = 432
@@ -169,14 +146,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform6" parent="CanvasLayer/Node2D" unique_id=1032035434 instance=ExtResource("2_fc0e3")]
 z_index = 432
@@ -202,14 +171,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform7" parent="CanvasLayer/Node2D" unique_id=553149869 instance=ExtResource("2_fc0e3")]
 z_index = 432
@@ -236,14 +197,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform4" parent="CanvasLayer/Node2D" unique_id=73747986 instance=ExtResource("2_fc0e3")]
 z_index = 512
@@ -269,14 +222,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform11" parent="CanvasLayer/Node2D" unique_id=591169635 instance=ExtResource("2_fc0e3")]
 z_index = 598
@@ -303,14 +248,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform12" parent="CanvasLayer/Node2D" unique_id=54494017 instance=ExtResource("2_fc0e3")]
 z_index = 598
@@ -337,14 +274,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform13" parent="CanvasLayer/Node2D" unique_id=1134214613 instance=ExtResource("2_fc0e3")]
 z_index = 598
@@ -370,14 +299,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform8" parent="CanvasLayer/Node2D" unique_id=1141528276 instance=ExtResource("2_fc0e3")]
 z_index = 352
@@ -404,14 +325,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform9" parent="CanvasLayer/Node2D" unique_id=2140354127 instance=ExtResource("2_fc0e3")]
 z_index = 352
@@ -437,14 +350,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="platform10" parent="CanvasLayer/Node2D" unique_id=1080729691 instance=ExtResource("2_fc0e3")]
 z_index = 354
@@ -471,14 +376,6 @@ gold_right_texture = ExtResource("13_f1jbl")
 diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
-min_jump_vertical_distance = 8.0
-enable_touch_feedback = true
-touch_scale_factor = 0.93
-touch_feedback_duration = 0.08
-touch_tint = Color(0.85, 0.95, 1, 1)
-land_y_tolerance = 120.0
-use_one_way_collision = true
-one_way_collision_margin = 1.0
 
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=328260814]
 stream = ExtResource("16_rvswv")
@@ -488,3 +385,7 @@ stream = ExtResource("17_boyg6")
 
 [node name="CoinSound" type="AudioStreamPlayer2D" parent="." unique_id=881850095]
 stream = ExtResource("18_e36ub")
+
+[node name="Bgm" type="AudioStreamPlayer" parent="." unique_id=69107585]
+stream = ExtResource("19_boyg6")
+autoplay = true

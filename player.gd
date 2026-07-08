@@ -51,7 +51,7 @@ var _fall_sound_played := false
 @export var normal_z_index: int = 4096
 @export var falling_depth_z_offset: int = 0
 @export var sprite_faces_left_by_default: bool = true
-@export_range(0.5, 30.0, 0.1) var next_platform_hint_delay: float = 5.0
+@export_range(0.5, 30.0, 0.1) var next_platform_hint_delay: float = 10.0
 @export var debug_apply_init_on_ready: bool = false
 @export_range(0, 2, 1) var debug_initial_position: int = 1
 @export_range(0, 4, 1) var debug_initial_level: int = 0
@@ -190,12 +190,12 @@ func jump_to(pos: Vector2, platform_y: float = INF):
 	if flight_time <= 0.0:
 		flight_time = 0.1
 
-	velocity.y = -initial_up_speed
+	velocity.y = - initial_up_speed
 	velocity.x = delta.x / flight_time
 	if not is_finite(velocity.x):
 		velocity.x = 0.0
 	if not is_finite(velocity.y):
-		velocity.y = -sqrt(2.0 * GRAVITY * desired_peak)
+		velocity.y = - sqrt(2.0 * GRAVITY * desired_peak)
 	_play_sound(_jump_sound_player)
 	_play_jump_sequence()
 
