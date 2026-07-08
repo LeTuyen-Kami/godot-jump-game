@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dpj17j0gobwat" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="AudioStream" uid="uid://cl8ni2jl4sc2m" path="res://platform/jump.mp3" id="2_f6riy"]
 [ext_resource type="AudioStream" uid="uid://dkssiqc0b7bug" path="res://platform/failing.mp3" id="3_m34cj"]
-[ext_resource type="AudioStream" uid="uid://dbs4a2a60wmi5" path="res://platform/coin-drop.mp3" id="4_o5h5c"]
 [ext_resource type="SpriteFrames" uid="uid://vafjdgcac7ki" path="res://assets/player_animations/resources/player_sprite_frames.tres" id="5_2r2pc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_80nbo"]
@@ -31,7 +30,3 @@ volume_db = -2.0
 [node name="FallingSound" type="AudioStreamPlayer2D" parent="." unique_id=1162667219]
 stream = ExtResource("3_m34cj")
 volume_db = -1.0
-
-[node name="CoinSound" type="AudioStreamPlayer2D" parent="." unique_id=1387146474]
-stream = ExtResource("4_o5h5c")
-volume_db = -2.0

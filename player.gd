@@ -10,7 +10,6 @@ var _animation_player: AnimationPlayer
 var _animated_sprite: AnimatedSprite2D
 var _jump_sound_player: AudioStreamPlayer2D
 var _falling_sound_player: AudioStreamPlayer2D
-var _coin_sound_player: AudioStreamPlayer2D
 var _has_jump_target := false
 var _target_platform_y: float = INF
 var _target_platform: Node2D
@@ -39,7 +38,6 @@ var _fall_sound_played := false
 @export var animation_player_path: NodePath
 @export var jump_sound_player_path: NodePath
 @export var falling_sound_player_path: NodePath
-@export var coin_sound_player_path: NodePath
 @export var start_jump_animation_name: StringName = &"start_jump"
 @export var jump_animation_name: StringName = &"jump"
 @export var land_animation_name: StringName = &"land"
@@ -72,7 +70,6 @@ func _ready():
 		_animated_sprite.animation_finished.connect(_on_sprite_animation_finished)
 	_jump_sound_player = _get_sound_player(jump_sound_player_path, "JumpSound")
 	_falling_sound_player = _get_sound_player(falling_sound_player_path, "FallingSound")
-	_coin_sound_player = _get_sound_player(coin_sound_player_path, "CoinSound")
 	_setup_web_init_listener()
 	WebBridge.post_event("game_ready", {
 		"position": _vector_to_payload(global_position),
@@ -352,9 +349,6 @@ func record_platform_landed(platform: Node2D, reward: int) -> Dictionary:
 
 	return _get_result_payload()
 
-func play_coin_sound() -> void:
-	_play_sound(_coin_sound_player)
-
 func _post_game_result(reason: String) -> void:
 	if _result_sent:
 		return
@@ -467,6 +461,8 @@ func _on_web_message(message: Dictionary) -> void:
 		_apply_platform_decision_response(message)
 	elif event_name == "init" or event_name == "baobo_init":
 		apply_web_init_params(message.get("payload", message.get("params", {})))
+	elif event_name == "unlock_audio":
+		pass
 	else:
 		apply_web_init_params(message)
 

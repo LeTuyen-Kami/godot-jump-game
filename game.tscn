@@ -17,35 +17,44 @@
 [ext_resource type="Texture2D" uid="uid://cxjvk8mxuj0m3" path="res://platform/diamon3.png" id="15_i2p71"]
 [ext_resource type="AudioStream" uid="uid://cl8ni2jl4sc2m" path="res://platform/jump.mp3" id="16_rvswv"]
 [ext_resource type="AudioStream" uid="uid://dkssiqc0b7bug" path="res://platform/failing.mp3" id="17_boyg6"]
-[ext_resource type="AudioStream" uid="uid://dbs4a2a60wmi5" path="res://platform/coin-drop.mp3" id="18_e36ub"]
-[ext_resource type="AudioStream" uid="uid://67hk8a0wkwwa" path="res://assets/music/kun-bg-music.mp3" id="19_boyg6"]
+[ext_resource type="Script" path="res://game_area.gd" id="20_game_area"]
+[ext_resource type="Texture2D" path="res://platform/game-bg.jpg" id="22_game_bg"]
+[ext_resource type="Shader" path="res://background_blur.gdshader" id="23_blur_shader"]
+[ext_resource type="Script" path="res://background_blur_fill.gd" id="24_blur_fill"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7sc4i"]
-load_path = "res://.godot/imported/game-bg.jpg-d7092df2eac6203d229b908beee6fec2.ctex"
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur_bg"]
+shader = ExtResource("23_blur_shader")
+shader_parameter/blur_amount = 5.0
+shader_parameter/darken = 0.88
 
-[node name="game" type="Node2D" unique_id=404317225]
-position = Vector2(142, 189)
+[node name="game" type="Node" unique_id=404317225]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1168333830]
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1168333830]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1335103157]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("CompressedTexture2D_7sc4i")
-expand_mode = 1
+[node name="BlurBackground" type="Sprite2D" parent="BackgroundLayer" unique_id=1335103155]
+z_index = -2000
+material = SubResource("ShaderMaterial_blur_bg")
+texture = ExtResource("22_game_bg")
+centered = true
+script = ExtResource("24_blur_fill")
 
-[node name="player" parent="CanvasLayer" unique_id=1926897370 instance=ExtResource("1_feb5d")]
+[node name="GameArea" type="Node2D" parent="BackgroundLayer" unique_id=683066696]
+script = ExtResource("20_game_area")
+
+[node name="Background" type="Sprite2D" parent="BackgroundLayer/GameArea" unique_id=1335103157]
+z_index = -1000
+texture = ExtResource("22_game_bg")
+centered = true
+
+[node name="Grid" type="Node2D" parent="BackgroundLayer/GameArea" unique_id=683066697]
+position = Vector2(-120, 224)
+
+[node name="player" parent="BackgroundLayer/GameArea" unique_id=1926897370 instance=ExtResource("1_feb5d")]
 z_index = 5
 position = Vector2(296, 189)
 jump_arc_height = 32.0
 
-[node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=683066696]
-position = Vector2(-120, 224)
-
-[node name="platform" parent="CanvasLayer/Node2D" unique_id=1369854228 instance=ExtResource("2_fc0e3")]
+[node name="platform" parent="BackgroundLayer/GameArea/Grid" unique_id=1369854228 instance=ExtResource("2_fc0e3")]
 z_index = 680
 position = Vector2(361, 456)
 red_texture = ExtResource("3_fc0e3")
@@ -69,7 +78,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform2" parent="CanvasLayer/Node2D" unique_id=1899950856 instance=ExtResource("2_fc0e3")]
+[node name="platform2" parent="BackgroundLayer/GameArea/Grid" unique_id=1899950856 instance=ExtResource("2_fc0e3")]
 z_index = 512
 position = Vector2(450, 288)
 platform_type = 2
@@ -95,7 +104,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform3" parent="CanvasLayer/Node2D" unique_id=1000249151 instance=ExtResource("2_fc0e3")]
+[node name="platform3" parent="BackgroundLayer/GameArea/Grid" unique_id=1000249151 instance=ExtResource("2_fc0e3")]
 z_index = 512
 position = Vector2(274, 288)
 platform_type = 2
@@ -121,7 +130,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform5" parent="CanvasLayer/Node2D" unique_id=295068620 instance=ExtResource("2_fc0e3")]
+[node name="platform5" parent="BackgroundLayer/GameArea/Grid" unique_id=295068620 instance=ExtResource("2_fc0e3")]
 z_index = 432
 position = Vector2(274, 208)
 platform_type = 3
@@ -147,7 +156,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform6" parent="CanvasLayer/Node2D" unique_id=1032035434 instance=ExtResource("2_fc0e3")]
+[node name="platform6" parent="BackgroundLayer/GameArea/Grid" unique_id=1032035434 instance=ExtResource("2_fc0e3")]
 z_index = 432
 position = Vector2(362, 208)
 platform_type = 3
@@ -172,7 +181,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform7" parent="CanvasLayer/Node2D" unique_id=553149869 instance=ExtResource("2_fc0e3")]
+[node name="platform7" parent="BackgroundLayer/GameArea/Grid" unique_id=553149869 instance=ExtResource("2_fc0e3")]
 z_index = 432
 position = Vector2(449, 208)
 platform_type = 3
@@ -198,7 +207,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform4" parent="CanvasLayer/Node2D" unique_id=73747986 instance=ExtResource("2_fc0e3")]
+[node name="platform4" parent="BackgroundLayer/GameArea/Grid" unique_id=73747986 instance=ExtResource("2_fc0e3")]
 z_index = 512
 position = Vector2(362, 288)
 platform_type = 2
@@ -223,7 +232,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform11" parent="CanvasLayer/Node2D" unique_id=591169635 instance=ExtResource("2_fc0e3")]
+[node name="platform11" parent="BackgroundLayer/GameArea/Grid" unique_id=591169635 instance=ExtResource("2_fc0e3")]
 z_index = 598
 position = Vector2(451, 374)
 platform_type = 1
@@ -249,7 +258,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform12" parent="CanvasLayer/Node2D" unique_id=54494017 instance=ExtResource("2_fc0e3")]
+[node name="platform12" parent="BackgroundLayer/GameArea/Grid" unique_id=54494017 instance=ExtResource("2_fc0e3")]
 z_index = 598
 position = Vector2(275, 374)
 platform_type = 1
@@ -275,7 +284,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform13" parent="CanvasLayer/Node2D" unique_id=1134214613 instance=ExtResource("2_fc0e3")]
+[node name="platform13" parent="BackgroundLayer/GameArea/Grid" unique_id=1134214613 instance=ExtResource("2_fc0e3")]
 z_index = 598
 position = Vector2(363, 374)
 platform_type = 1
@@ -300,7 +309,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform8" parent="CanvasLayer/Node2D" unique_id=1141528276 instance=ExtResource("2_fc0e3")]
+[node name="platform8" parent="BackgroundLayer/GameArea/Grid" unique_id=1141528276 instance=ExtResource("2_fc0e3")]
 z_index = 352
 position = Vector2(273, 128)
 platform_type = 4
@@ -326,7 +335,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform9" parent="CanvasLayer/Node2D" unique_id=2140354127 instance=ExtResource("2_fc0e3")]
+[node name="platform9" parent="BackgroundLayer/GameArea/Grid" unique_id=2140354127 instance=ExtResource("2_fc0e3")]
 z_index = 352
 position = Vector2(361, 128)
 platform_type = 4
@@ -351,7 +360,7 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
-[node name="platform10" parent="CanvasLayer/Node2D" unique_id=1080729691 instance=ExtResource("2_fc0e3")]
+[node name="platform10" parent="BackgroundLayer/GameArea/Grid" unique_id=1080729691 instance=ExtResource("2_fc0e3")]
 z_index = 354
 position = Vector2(447, 130)
 platform_type = 4
@@ -377,15 +386,11 @@ diamon_left_texture = ExtResource("14_vaj68")
 diamon_center_texture = ExtResource("7_rvswv")
 diamon_right_texture = ExtResource("15_i2p71")
 
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=683066698]
+layer = 1
+
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=328260814]
 stream = ExtResource("16_rvswv")
 
 [node name="FalingSound" type="AudioStreamPlayer2D" parent="." unique_id=879668810]
 stream = ExtResource("17_boyg6")
-
-[node name="CoinSound" type="AudioStreamPlayer2D" parent="." unique_id=881850095]
-stream = ExtResource("18_e36ub")
-
-[node name="Bgm" type="AudioStreamPlayer" parent="." unique_id=69107585]
-stream = ExtResource("19_boyg6")
-autoplay = true

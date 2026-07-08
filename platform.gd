@@ -405,11 +405,8 @@ func _apply_platform_decision(allowed: bool, payload: Dictionary = {}) -> void:
 		return
 	_start_break_sequence(player)
 
-func _play_player_reward_sound(player: CharacterBody2D) -> void:
-	if player == null:
-		return
-	if player.has_method("play_coin_sound"):
-		player.play_coin_sound()
+func _play_player_reward_sound(_player: CharacterBody2D) -> void:
+	pass
 
 func _start_break_sequence(player: CharacterBody2D) -> void:
 	_fall_sequence_active = true
