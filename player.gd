@@ -30,6 +30,7 @@ var _external_context := {}
 var _result_sent := false
 var _pending_initial_params := {}
 var _is_initial_hold := false
+var _initial_hold_token := 0
 var _is_decision_hold := false
 var _is_dying := false
 var _fall_sound_played := false
@@ -50,6 +51,7 @@ var _fall_sound_played := false
 @export var falling_depth_z_offset: int = 0
 @export var sprite_faces_left_by_default: bool = true
 @export_range(0.5, 30.0, 0.1) var next_platform_hint_delay: float = 10.0
+@export_range(1.0, 30.0, 0.5) var initial_hold_timeout: float = 8.0
 @export var debug_apply_init_on_ready: bool = false
 @export_range(0, 2, 1) var debug_initial_position: int = 1
 @export_range(0, 4, 1) var debug_initial_level: int = 0
@@ -461,10 +463,11 @@ func _on_web_message(message: Dictionary) -> void:
 		_apply_platform_decision_response(message)
 	elif event_name == "init" or event_name == "baobo_init":
 		apply_web_init_params(message.get("payload", message.get("params", {})))
-	elif event_name == "unlock_audio":
-		pass
-	else:
+	elif event_name.is_empty():
+		# Host cũ gửi thẳng params không bọc "event" — vẫn hỗ trợ để tương thích ngược.
 		apply_web_init_params(message)
+	# Các event khác (unlock_audio, ...) không liên quan tới init nên bỏ qua,
+	# tránh bị hiểu nhầm thành init params rồi kẹt player ở _is_initial_hold.
 
 func set_platform_decision_hold(enabled: bool) -> void:
 	_is_decision_hold = enabled
@@ -560,6 +563,7 @@ func _apply_initial_platform_params(params: Dictionary) -> void:
 	global_position = _get_land_position_for_platform(platform)
 	z_index = _default_z_index
 	set_physics_process(true)
+	_start_initial_hold_timeout()
 	set_meta("current_platform_type", initial_level)
 	set_meta("current_platform_y", platform.global_position.y)
 	set_meta("current_platform_section", initial_position)
@@ -599,6 +603,19 @@ func _find_platform_by_level_and_position(level: int, position_index: int) -> No
 		return a.global_position.x < b.global_position.x
 	)
 	return candidates[clampi(position_index, 0, candidates.size() - 1)]
+
+func _start_initial_hold_timeout() -> void:
+	_initial_hold_token += 1
+	var token := _initial_hold_token
+	await get_tree().create_timer(initial_hold_timeout).timeout
+	if token != _initial_hold_token or not _is_initial_hold:
+		return
+	# Host không gửi lệnh nhảy tiếp theo (tap/platform_decision) trong thời gian chờ
+	# -> tự nhả hold để player không kẹt vĩnh viễn ở vị trí init.
+	_is_initial_hold = false
+	WebBridge.post_event("initial_hold_timeout", {
+		"position": _vector_to_payload(global_position)
+	})
 
 func _apply_platform_web_init_params(params: Dictionary) -> void:
 	var platform_params := params

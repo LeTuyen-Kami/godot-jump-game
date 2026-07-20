@@ -134,7 +134,7 @@
         ensureCrossOriginIsolationHeaders: false,
         executable: "Baobo",
         experimentalVK: false,
-        fileSizes: { "Baobo-dev.v3.pck": 2580172, "Baobo.wasm": 35749181 },
+        fileSizes: { "Baobo-dev.v4.pck": 2580172, "Baobo.wasm": 35749181 },
         focusCanvas: true,
         gdextensionLibs: [],
         godotPoolSize: 4,
@@ -245,7 +245,7 @@
             .startGame({
               canvas: document.getElementById("canvas"),
               executable: `${CDN_URL}Baobo`,
-              mainPack: `${CDN_URL}Baobo-dev.v3.pck`,
+              mainPack: `${CDN_URL}Baobo-dev.v4.pck`,
               onProgress: function (current, total) {
                 if (current > 0 && total > 0) {
                   statusProgress.value = current;
