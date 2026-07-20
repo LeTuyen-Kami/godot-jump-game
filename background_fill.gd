@@ -1,16 +1,9 @@
 extends Sprite2D
 
-@export_range(0.0, 16.0, 0.5) var blur_amount := 5.0
-@export_range(0.5, 1.0, 0.01) var darken := 0.88
-
 
 func _ready() -> void:
 	centered = true
 	z_index = -2000
-	var shader_material := material as ShaderMaterial
-	if shader_material != null:
-		shader_material.set_shader_parameter("blur_amount", blur_amount)
-		shader_material.set_shader_parameter("darken", darken)
 	get_viewport().size_changed.connect(_fit_cover)
 	await get_tree().process_frame
 	_fit_cover()

@@ -11,12 +11,11 @@ size = Vector2(64, 11.96875)
 [node name="player" type="CharacterBody2D" unique_id=1926897370]
 position = Vector2(50, 128)
 script = ExtResource("1_onrkg")
-next_platform_hint_delay = 10.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=965869838]
-position = Vector2(-58, -120.000015)
+position = Vector2(-56, -120.000015)
 sprite_frames = ExtResource("5_2r2pc")
-animation = &"idle"
+animation = &"fail"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1938389088]

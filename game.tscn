@@ -19,32 +19,19 @@
 [ext_resource type="AudioStream" uid="uid://dkssiqc0b7bug" path="res://platform/failing.mp3" id="17_boyg6"]
 [ext_resource type="Script" path="res://game_area.gd" id="20_game_area"]
 [ext_resource type="Texture2D" path="res://platform/game-bg.jpg" id="22_game_bg"]
-[ext_resource type="Shader" path="res://background_blur.gdshader" id="23_blur_shader"]
-[ext_resource type="Script" path="res://background_blur_fill.gd" id="24_blur_fill"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur_bg"]
-shader = ExtResource("23_blur_shader")
-shader_parameter/blur_amount = 5.0
-shader_parameter/darken = 0.88
+[ext_resource type="Script" path="res://background_fill.gd" id="24_bg_fill"]
 
 [node name="game" type="Node" unique_id=404317225]
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1168333830]
 
-[node name="BlurBackground" type="Sprite2D" parent="BackgroundLayer" unique_id=1335103155]
-z_index = -2000
-material = SubResource("ShaderMaterial_blur_bg")
+[node name="Background" type="Sprite2D" parent="BackgroundLayer" unique_id=1335103155]
 texture = ExtResource("22_game_bg")
 centered = true
-script = ExtResource("24_blur_fill")
+script = ExtResource("24_bg_fill")
 
 [node name="GameArea" type="Node2D" parent="BackgroundLayer" unique_id=683066696]
 script = ExtResource("20_game_area")
-
-[node name="Background" type="Sprite2D" parent="BackgroundLayer/GameArea" unique_id=1335103157]
-z_index = -1000
-texture = ExtResource("22_game_bg")
-centered = true
 
 [node name="Grid" type="Node2D" parent="BackgroundLayer/GameArea" unique_id=683066697]
 position = Vector2(-120, 224)
